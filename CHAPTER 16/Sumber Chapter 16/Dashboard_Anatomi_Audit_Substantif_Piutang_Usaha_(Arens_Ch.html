@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="aurora">
+  <title>Aparatus Uji Presisi Substantif — Audit Piutang Usaha PT HNE (2023)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aurora :root tokens */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+
+      /* 3. Shared semantic & foundation tokens */
+      --positive: var(--tertiary);
+      --warning: #e8b954;
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --focus: var(--primary);
+
+      /* Dashboard / Tool type scale */
+      --display-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.15rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* SVG Rig mechanical surface tokens */
+      --rig-chassis-top: #1a282e;
+      --rig-chassis-left: #121c20;
+      --rig-chassis-right: #0e1619;
+      --rig-pipe: #253840;
+      --rig-pipe-hi: #344e59;
+      --rig-glass: color-mix(in srgb, var(--primary) 10%, transparent);
+      --rig-brass: #d4a64a;
+      --rig-brass-dark: #8c6a26;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .span-12 { grid-column: span 12; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .header-meta-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 72ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .btn-ghost-active {
+      background: var(--cyan-tint);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .kpi-tile.opinion-tile {
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .kpi-tile.opinion-qualified {
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+
+    .kpi-tile.opinion-unmodified {
+      box-shadow: inset 3px 0 0 var(--tertiary);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-delta.is-positive { color: var(--tertiary); }
+    .metric-delta.is-warning { color: var(--warning); }
+    .metric-delta.is-error { color: var(--error); }
+    .metric-delta.is-cyan { color: var(--primary); }
+
+    /* Status chips */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .chip-sage {
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
+    .chip-amber {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+
+    .chip-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+    }
+
+    .chip-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    /* Recessed well */
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Isometric Apparatus Stage */
+    .rig-viewport {
+      position: relative;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .rig-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 360px;
+      user-select: none;
+    }
+
+    .station-group {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .station-group:hover .station-outline,
+    .station-group.is-selected .station-outline {
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+
+    .rig-animated {
+      transition: transform var(--dur-long) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out);
+    }
+
+    .station-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .station-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .station-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .station-pill.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .inspector-box {
+      margin-top: var(--space-md);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .inspector-title {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Materiality Dial Panel */
+    .dial-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .dial-svg-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm) var(--space-sm);
+    }
+
+    .dial-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .dial-needle {
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-origin: 170px 155px;
+    }
+
+    .threshold-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .threshold-cell {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .threshold-val {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .slider-control {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .slider-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 24px;
+    }
+
+    /* AJE Toggle Switches */
+    .aje-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .aje-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .aje-item.is-active {
+      box-shadow: inset 3px 0 0 var(--tertiary);
+      background: color-mix(in srgb, var(--surface-container-low) 75%, var(--background));
+    }
+
+    .aje-item.is-pending {
+      box-shadow: inset 3px 0 0 var(--warning);
+    }
+
+    .aje-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .aje-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .aje-code-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .aje-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .aje-journal {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .aje-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-shrink: 0;
+    }
+
+    .aje-amount {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Accessible Switch */
+    .switch-btn {
+      position: relative;
+      width: 52px;
+      height: 30px;
+      min-width: 52px;
+      min-height: 44px;
+      padding: 7px 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .switch-track {
+      width: 52px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      border: var(--hairline-strong);
+      position: relative;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  border-color var(--dur-short) var(--ease-in-out);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-in-out),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+
+    .switch-btn[aria-checked="true"] .switch-track {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+    }
+
+    .switch-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(24px);
+      background: var(--tertiary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.row-clickable {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    tbody tr.row-clickable:hover {
+      background: var(--surface-container-low);
+    }
+
+    tbody tr.row-selected {
+      background: var(--cyan-tint);
+    }
+
+    .num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .total-row td {
+      font-weight: 600;
+      background: var(--surface-container-low);
+      border-top: var(--hairline-strong);
+    }
+
+    /* Filter Bar for 9 Objectives */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .search-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 240px;
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      min-height: 1.2em;
+    }
+
+    /* Container queries & Responsive */
+    .right-rail { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .threshold-grid { grid-template-columns: 1fr; }
+      .aje-row-top { flex-direction: column; align-items: flex-start; }
+      .aje-right { width: 100%; justify-content: space-between; }
+    }
+
+    @media (max-width: 1080px) {
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .span-12, .span-7, .span-5, .span-6 { grid-column: span 1; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .inspector-box { grid-template-columns: 1fr; }
+      .panel { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER -->
+    <header class="app-header span-12">
+      <div>
+        <div class="header-meta-line">Kertas Kerja KAP &amp; Anatomi Pengujian Substantif (SPAP / ISA &amp; Arens Bab 16)</div>
+        <h1 class="title">Uji Presisi Piutang Usaha — PT Hillsburg Nusantara Eksekutif</h1>
+        <p class="subtitle">
+          Rekonstruksi interaktif audit saldo Piutang Usaha (<span class="data-label">11200</span>) dan Penyisihan Kerugian Piutang (<span class="data-label">11210</span>) per 31 Desember 2023. Populasi 258 pelanggan; Control Risk <strong>Tinggi</strong>, Planned Detection Risk <strong>Rendah</strong>.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="btn-preset-book" onclick="applyPreset('book')">
+          <i data-lucide="rotate-ccw" width="16" height="16"></i>
+          Kondisi Awal (Per Buku)
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-preset-audit" onclick="applyPreset('audit')">
+          <i data-lucide="check-circle-2" width="16" height="16"></i>
+          Terapkan Semua AJE (Per Audit)
+        </button>
+        <button type="button" class="btn" id="btn-export-csv" onclick="exportKkpCsv()">
+          <i data-lucide="download" width="16" height="16"></i>
+          Ekspor KKP (.CSV)
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO KPI STRIP -->
+    <section class="span-12 kpi-grid" aria-label="Telemetri Saldo Utama">
+      <article class="kpi-tile">
+        <div class="data-label">Piutang Usaha Bruto (11200)</div>
+        <div class="metric-value" id="kpi-gross-ar">Rp20.196.800.000</div>
+        <div class="metric-delta" id="kpi-gross-delta">Per Buku (258 Debitur)</div>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="data-label">Penyisihan Kerugian Piutang (11210)</div>
+        <div class="metric-value" id="kpi-allowance">(Rp1.240.000.000)</div>
+        <div class="metric-delta" id="kpi-allowance-delta">Rasio Cadangan: 6,14% Bruto</div>
+      </article>
+
+      <article class="kpi-tile">
+        <div class="data-label">Nilai Realisasi Bersih (NRV)</div>
+        <div class="metric-value" id="kpi-nrv">Rp18.956.800.000</div>
+        <div class="metric-delta" id="kpi-nrv-delta">Selisih Audit: Rp0</div>
+      </article>
+
+      <article class="kpi-tile opinion-tile opinion-qualified" id="kpi-opinion-card">
+        <div class="data-label">Evaluasi Opini Audit (SA 700 / 705)</div>
+        <div class="metric-value" id="kpi-opinion-title" style="font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);">Wajar dengan Pengecualian</div>
+        <div class="metric-delta is-error" id="kpi-opinion-reason">Salah saji &gt; SUM &amp; Agunan belum diungkap</div>
+      </article>
+    </section>
+
+    <!-- LEFT 7 COLS: ISOMETRIC PRECISION RIG -->
+    <section class="panel span-7" aria-label="Aparatus Mekanis Isometrik Presisi">
+      <div class="panel-header">
+        <div>
+          <span class="data-label">Model Aparatus Uji Presisi Mekanikal Isometrik</span>
+          <h2 class="panel-title">Anatomi Pengujian Substantif &amp; Pengendalian Saldo</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-cycle-rig" onclick="cycleRigStation()">
+          <i data-lucide="play" width="14" height="14"></i>
+          Telusuri Stasiun
+        </button>
+      </div>
+
+      <div class="rig-viewport">
+        <!-- Isometric Engineering Apparatus SVG -->
+        <svg class="rig-svg" viewBox="0 0 820 490" role="img" aria-label="Skema isometrik aparatus pengujian substantif piutang usaha PT HNE">
+          <defs>
+            <linearGradient id="fluidCyanGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="var(--primary-container)" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="fluidSageGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--tertiary)" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="var(--primary-container)" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="allowanceAmberGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--warning)" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="var(--rig-brass-dark)" stop-opacity="0.85" />
+            </linearGradient>
+          </defs>
+
+          <!-- Isometric Floor Blueprint Grid -->
+          <g stroke="var(--outline-variant)" stroke-width="0.8" opacity="0.55" aria-hidden="true">
+            <line x1="60" y1="260" x2="420" y2="468" />
+            <line x1="140" y1="214" x2="500" y2="422" />
+            <line x1="220" y1="168" x2="580" y2="376" />
+            <line x1="300" y1="122" x2="660" y2="330" />
+            <line x1="380" y1="76"  x2="740" y2="284" />
+
+            <line x1="420" y1="468" x2="760" y2="272" />
+            <line x1="340" y1="422" x2="680" y2="226" />
+            <line x1="260" y1="376" x2="600" y2="180" />
+            <line x1="180" y1="330" x2="520" y2="134" />
+            <line x1="100" y1="284" x2="440" y2="88" />
+          </g>
+
+          <!-- Main Isometric Machine Plinth -->
+          <g aria-hidden="true">
+            <polygon points="85,295 415,105 745,295 415,485" fill="var(--rig-chassis-top)" stroke="var(--outline)" stroke-width="1.2" />
+            <polygon points="85,295 415,485 415,505 85,315" fill="var(--rig-chassis-left)" stroke="var(--outline-variant)" stroke-width="1" />
+            <polygon points="415,485 745,295 745,315 415,505" fill="var(--rig-chassis-right)" stroke="var(--outline-variant)" stroke-width="1" />
+          </g>
+
+          <!-- STATION 1: REL GANTRY & KERETA PEMILAH STRATIFIKASI -->
+          <g id="svg-station-gantry" class="station-group is-selected" onclick="selectStation('gantry')" tabindex="0" role="button" aria-label="Stasiun 1: Rel Gantry dan Kereta Stratifikasi 258 Debitur">
+            <!-- Support pillars -->
+            <rect x="132" y="92" width="12" height="145" fill="var(--rig-pipe)" stroke="var(--outline)" stroke-width="1" />
+            <rect x="442" y="218" width="12" height="95" fill="var(--rig-pipe)" stroke="var(--outline)" stroke-width="1" />
+            <!-- Isometric Gantry Beam (+U) -->
+            <polygon class="station-outline" points="120,90 462,287 462,271 120,74" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2" />
+            <polygon points="120,74 462,271 475,263 133,66" fill="var(--rig-pipe-hi)" stroke="var(--outline)" stroke-width="1" />
+
+            <!-- Moving Stratification Carriage -->
+            <g id="rig-carriage" class="rig-animated" transform="translate(0,0)">
+              <polygon points="188,98 242,129 242,164 188,133" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.4" />
+              <polygon points="188,98 205,88 259,119 242,129" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.2" />
+              <polygon points="242,129 259,119 259,154 242,164" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.2" />
+              <!-- Hopper funnel underneath -->
+              <polygon points="200,141 232,159 218,195 210,190" fill="var(--rig-pipe-hi)" stroke="var(--outline)" stroke-width="1" />
+              <text x="195" y="75" fill="var(--primary)" font-family="var(--font-label)" font-size="10.5" font-weight="600">KERETA STRATIFIKASI · N=258</text>
+              <text x="195" y="88" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9.5">37 Akun &gt;Rp100jt (100% Konf.)</text>
+            </g>
+
+            <!-- Intake Hopper Tank (Piutang Bruto Awal) -->
+            <polygon points="135,212 185,183 235,212 185,241" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2" />
+            <polygon points="135,212 185,241 185,288 135,259" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1" />
+            <polygon points="185,241 235,212 235,259 185,288" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1" />
+            <text x="112" y="294" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10" font-weight="600">UMPAN BRUTO</text>
+            <text x="112" y="307" fill="var(--primary)" font-family="var(--font-label)" font-size="10">Rp20.196,8 Jt</text>
+          </g>
+
+          <!-- Main Feed Conduit (+U axis from Hopper to Sight-Glass) -->
+          <g aria-hidden="true">
+            <polygon points="222,265 495,422 495,404 222,247" fill="var(--rig-pipe)" stroke="var(--outline)" stroke-width="1.1" />
+            <polygon points="222,247 495,404 508,396 235,239" fill="var(--rig-pipe-hi)" stroke="var(--outline)" stroke-width="1" />
+          </g>
+
+          <!-- STATION 2: GERBANG PISAH BATAS FOB DESTINATION & SENSOR CUTOFF (AJE 01, 02a, 02b) -->
+          <g id="svg-station-cutoff" class="station-group" onclick="selectStation('cutoff')" tabindex="0" role="button" aria-label="Stasiun 2: Gerbang Pisah Batas FOB Destination dan Sensor Cutoff">
+            <!-- Gate 1 Housing (AJE 01 Atwater Mega) -->
+            <polygon class="station-outline" points="262,235 288,250 288,298 262,283" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" />
+            <g id="rig-gate-aje01" class="rig-animated" transform="translate(0,0)">
+              <rect x="268" y="218" width="14" height="44" rx="2" fill="var(--warning)" stroke="var(--on-primary)" stroke-width="1" />
+              <text x="225" y="206" id="lbl-gate01" fill="var(--warning)" font-family="var(--font-label)" font-size="9.5" font-weight="600">GATE-01: -26,0M</text>
+            </g>
+
+            <!-- Optical Cutoff Sensor (AJE 02a SJ-2168/69) -->
+            <polygon class="station-outline" points="325,270 356,288 356,336 325,318" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" />
+            <line id="rig-laser-aje02a" x1="340" y1="268" x2="340" y2="328" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3" />
+            <text x="294" y="349" id="lbl-optic02a" fill="var(--error)" font-family="var(--font-label)" font-size="9.5" font-weight="600">CUTOFF SJ: -48,5M</text>
+
+            <!-- Accrual Injection Plunger (AJE 02b SJ-2166) -->
+            <g id="rig-plunger-aje02b" class="rig-animated" transform="translate(0,-10)">
+              <rect x="388" y="246" width="22" height="38" rx="3" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.2" />
+              <rect x="394" y="232" width="10" height="16" fill="var(--primary)" />
+              <text x="366" y="224" id="lbl-inj02b" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9.5" font-weight="600">INJ SJ-2166: +18,2M</text>
+            </g>
+          </g>
+
+          <!-- STATION 3: KATUP PEMBUANGAN PAILIT (AJE 03 Christopher Teknik) -->
+          <g id="svg-station-purge" class="station-group" onclick="selectStation('purge')" tabindex="0" role="button" aria-label="Stasiun 3: Katup Pembuangan Pailit Christopher Teknik">
+            <!-- Branch pipe down-left (+V) -->
+            <polygon points="365,332 285,378 298,386 378,340" fill="var(--rig-pipe)" stroke="var(--outline)" stroke-width="1" />
+            <!-- Purge Catch Tank -->
+            <ellipse cx="278" cy="408" rx="32" ry="16" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2" />
+            <path d="M246,378 L246,408 A32,16 0 0,0 310,408 L310,378 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" />
+            <ellipse class="station-outline" cx="278" cy="378" rx="32" ry="16" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2" />
+            <!-- Valve handwheel -->
+            <g id="rig-valve-aje03" class="rig-animated" transform="translate(335,342) rotate(0)">
+              <circle cx="0" cy="0" r="13" fill="var(--surface-container-high)" stroke="var(--warning)" stroke-width="2" />
+              <line x1="-11" y1="0" x2="11" y2="0" stroke="var(--warning)" stroke-width="2" />
+              <line x1="0" y1="-11" x2="0" y2="11" stroke="var(--warning)" stroke-width="2" />
+            </g>
+            <text x="195" y="440" id="lbl-purge03" fill="var(--warning)" font-family="var(--font-label)" font-size="9.5" font-weight="600">KATUP PAILIT: -15,79M</text>
+            <text x="195" y="453" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Christopher Teknik (NRV Netral)</text>
+          </g>
+
+          <!-- STATION 4: SILINDER REDAMAN CADANGAN ECL (AJE 04 Aging Matrix) -->
+          <g id="svg-station-ecl" class="station-group" onclick="selectStation('ecl')" tabindex="0" role="button" aria-label="Stasiun 4: Silinder Redaman Cadangan ECL">
+            <!-- Connecting feed to sight-glass -->
+            <polygon points="480,255 568,306 568,294 480,243" fill="var(--rig-pipe)" stroke="var(--outline)" stroke-width="1" />
+            <!-- 5-Compartment Stepped Aging Housing -->
+            <polygon class="station-outline" points="445,180 510,142 548,164 483,202" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.2" />
+            <polygon points="445,180 483,202 483,268 445,246" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2" />
+            <polygon points="483,202 548,164 548,230 483,268" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2" />
+            <!-- 5 aging partition slots -->
+            <g stroke="var(--outline-variant)" stroke-width="1" aria-hidden="true">
+              <line x1="454" y1="196" x2="454" y2="245" />
+              <line x1="463" y1="201" x2="463" y2="250" />
+              <line x1="472" y1="206" x2="472" y2="255" />
+            </g>
+            <!-- Hydraulic Damper Piston -->
+            <g id="rig-piston-aje04" class="rig-animated" transform="translate(0,0)">
+              <rect x="486" y="106" width="24" height="48" rx="3" fill="var(--warning)" stroke="var(--on-primary)" stroke-width="1.2" />
+              <rect x="494" y="154" width="8" height="22" fill="var(--on-surface-variant)" />
+            </g>
+            <text x="454" y="92" id="lbl-ecl04" fill="var(--warning)" font-family="var(--font-label)" font-size="10" font-weight="600">SILINDER ECL: +104,26M</text>
+            <text x="454" y="104" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">Cadangan: 1.240M → 1.328,5M</text>
+          </g>
+
+          <!-- STATION 5: TABUNG FLUIDA SALDO PIUTANG / NRV SIGHT-GLASS -->
+          <g id="svg-station-nrv" class="station-group" onclick="selectStation('nrv')" tabindex="0" role="button" aria-label="Stasiun 5: Tabung Fluida Saldo Piutang Bersih NRV">
+            <!-- Base flange -->
+            <ellipse cx="595" cy="366" rx="54" ry="25" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.4" />
+            <!-- Glass outer wall -->
+            <path class="station-outline" d="M541,175 L541,366 A54,25 0 0,0 649,366 L649,175 Z" fill="var(--rig-glass)" stroke="var(--primary)" stroke-width="1.3" />
+
+            <!-- NRV Liquid Column (Height driven dynamically by JS) -->
+            <g id="rig-nrv-fluid">
+              <path id="rig-nrv-body" d="M545,222 L545,364 A50,22 0 0,0 645,364 L645,222 Z" fill="url(#fluidCyanGrad)" />
+              <ellipse id="rig-nrv-top" cx="595" cy="222" rx="50" ry="22" fill="var(--primary)" opacity="0.82" />
+            </g>
+
+            <!-- Allowance Cap Band (Top layer inside glass) -->
+            <g id="rig-allowance-band">
+              <path id="rig-allow-body" d="M545,204 L545,222 A50,22 0 0,0 645,222 L645,204 Z" fill="url(#allowanceAmberGrad)" />
+              <ellipse id="rig-allow-top" cx="595" cy="204" rx="50" ry="22" fill="var(--warning)" opacity="0.72" />
+            </g>
+
+            <!-- Top Cap -->
+            <ellipse cx="595" cy="175" rx="54" ry="25" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="1.3" opacity="0.85" />
+            <!-- Sight-glass graduation marks -->
+            <g stroke="var(--on-surface)" stroke-width="1" opacity="0.55" aria-hidden="true">
+              <line x1="546" y1="210" x2="558" y2="215" />
+              <line x1="546" y1="250" x2="558" y2="255" />
+              <line x1="546" y1="290" x2="558" y2="295" />
+              <line x1="546" y1="330" x2="558" y2="335" />
+            </g>
+            <!-- Digital Gauge Label -->
+            <rect x="536" y="114" width="128" height="42" rx="5" fill="var(--background)" stroke="var(--primary)" stroke-width="1.2" />
+            <text x="546" y="131" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">TABUNG SALDO NRV</text>
+            <text x="546" y="148" id="svg-nrv-readout" fill="var(--primary)" font-family="var(--font-label)" font-size="12" font-weight="600">Rp18.956,8 Jt</text>
+          </g>
+
+          <!-- STATION 6: KLEM PENGUNCI FIDUSIA BANK MANDIRI RP5M (CALK No. 6) -->
+          <g id="svg-station-fidusia" class="station-group" onclick="selectStation('fidusia')" tabindex="0" role="button" aria-label="Stasiun 6: Klem Fidusia Bank Mandiri 5 Miliar">
+            <!-- Output Pipe exiting Sight-Glass -->
+            <polygon points="642,356 725,404 725,388 642,340" fill="var(--rig-pipe)" stroke="var(--outline)" stroke-width="1.1" />
+            <!-- Brass Lockout Collar -->
+            <polygon class="station-outline" points="670,348 696,363 696,396 670,381" fill="var(--rig-brass)" stroke="var(--on-primary)" stroke-width="1.2" />
+            <polygon points="670,348 684,340 710,355 696,363" fill="var(--warning)" stroke="var(--on-primary)" stroke-width="1" />
+            <!-- Interlock Safety Pin -->
+            <g id="rig-pin-calk06" class="rig-animated" transform="translate(10,-8)">
+              <rect x="688" y="318" width="12" height="32" rx="3" fill="var(--error)" stroke="var(--on-primary)" stroke-width="1.2" />
+              <circle cx="694" cy="316" r="7" fill="var(--error)" stroke="var(--on-primary)" stroke-width="1.2" />
+            </g>
+            <text x="635" y="426" id="lbl-fidusia" fill="var(--error)" font-family="var(--font-label)" font-size="10" font-weight="600">KLEM FIDUSIA: Rp5,0M</text>
+            <text x="635" y="439" id="lbl-fidusia-sub" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9">CALK #6: Belum Diungkap</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Keyboard-accessible Station Selector Bar -->
+      <div class="station-tabs" role="tablist" aria-label="Pilih Stasiun Aparatus">
+        <button type="button" class="station-pill is-selected" data-station="gantry" onclick="selectStation('gantry')">1. Rel Gantry &amp; Stratifikasi</button>
+        <button type="button" class="station-pill" data-station="cutoff" onclick="selectStation('cutoff')">2. Gerbang FOB &amp; Cutoff</button>
+        <button type="button" class="station-pill" data-station="purge" onclick="selectStation('purge')">3. Katup Pailit</button>
+        <button type="button" class="station-pill" data-station="ecl" onclick="selectStation('ecl')">4. Silinder ECL</button>
+        <button type="button" class="station-pill" data-station="nrv" onclick="selectStation('nrv')">5. Tabung NRV</button>
+        <button type="button" class="station-pill" data-station="fidusia" onclick="selectStation('fidusia')">6. Klem Fidusia Rp5M</button>
+      </div>
+
+      <!-- Spatial Contiguity Station Inspector -->
+      <div class="well inspector-box" id="station-inspector">
+        <div>
+          <div class="data-label" id="insp-kkp">Ref KKP: B-1 / B-3 · Tujuan: Detail Tie-In &amp; Existence</div>
+          <h3 class="inspector-title" id="insp-title">Rel Gantry &amp; Kereta Pemilah Stratifikasi (258 Debitur)</h3>
+          <p class="inspector-desc" id="insp-desc">
+            Karena Control Risk dinilai Tinggi dan Planned Detection Risk (PDR) Rendah, kereta stratifikasi menyortir 100% akun &gt; Rp100 juta (37 debitur) untuk konfirmasi positif wajib serta sampel statistik untuk sisa populasi (total saldo awal Rp20.196.800.000).
+          </p>
+        </div>
+        <span class="status-chip chip-cyan" id="insp-badge">Umpan Awal: Rp20,197 M</span>
+      </div>
+    </section>
+
+    <!-- RIGHT 5 COLS: MATERIALITY DIAL + AJE CONTROLS -->
+    <aside class="span-5 right-rail" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+      <!-- Materiality Dial Panel -->
+      <section class="panel" aria-label="Dial Pengukur Batas Materialitas">
+        <div class="panel-header">
+          <div>
+            <span class="data-label">Kalibrasi SA 320 &amp; SA 450</span>
+            <h2 class="panel-title">Dial Pengukur Batas Materialitas</h2>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-reset-ebt" onclick="resetEbtBenchmark()">Reset EBT Baku</button>
+        </div>
+
+        <div class="dial-wrap">
+          <div class="dial-svg-box">
+            <svg class="dial-svg" viewBox="0 0 340 200" role="img" aria-label="Dial pengukur salah saji belum disesuaikan terhadap SUM, TE, dan PM">
+              <!-- Materiality Dial Arcs centered at (170, 150), r=104 from -105° to +105° -->
+              <path d="M 69.5 176.9 A 104 104 0 0 1 75.7 106.0" fill="none" stroke="var(--tertiary)" stroke-width="14" stroke-linecap="butt" />
+              <path d="M 75.7 106.0 A 104 104 0 0 1 229.6 64.8" fill="none" stroke="var(--warning)" stroke-width="14" stroke-linecap="butt" />
+              <path d="M 229.6 64.8 A 104 104 0 0 1 272.4 131.9" fill="none" stroke="var(--error)" stroke-width="14" stroke-linecap="butt" />
+              <path d="M 272.4 131.9 A 104 104 0 0 1 270.5 176.9" fill="none" stroke="var(--error)" stroke-width="14" stroke-opacity="0.55" stroke-linecap="butt" />
+
+              <!-- Tick Labels -->
+              <text x="50" y="180" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10" text-anchor="end">0</text>
+              <text x="64" y="96" fill="var(--tertiary)" font-family="var(--font-label)" font-size="9.5" text-anchor="end" id="dial-lbl-sum">SUM 13,3M</text>
+              <text x="236" y="54" fill="var(--warning)" font-family="var(--font-label)" font-size="9.5" text-anchor="start" id="dial-lbl-te">TE 265M</text>
+              <text x="284" y="130" fill="var(--error)" font-family="var(--font-label)" font-size="9.5" text-anchor="start" id="dial-lbl-pm">PM 442M</text>
+
+              <!-- Needle (rotates around 170, 150) -->
+              <g id="dial-needle" class="dial-needle" style="transform-origin: 170px 150px; transform: rotate(-10deg);">
+                <polygon points="166,150 170,56 174,150" fill="var(--on-surface)" />
+                <circle cx="170" cy="150" r="9" fill="var(--primary)" stroke="var(--background)" stroke-width="3" />
+              </g>
+
+              <!-- Live Digital Readout inside Dial -->
+              <text x="170" y="176" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="9.5" text-anchor="middle">SALAH SAJI BELUM DISESUAIKAN (NET EBT)</text>
+              <text x="170" y="194" id="dial-readout-val" fill="var(--warning)" font-family="var(--font-headline)" font-size="16" font-weight="600" text-anchor="middle">Rp160.564.840</text>
+            </svg>
+          </div>
+
+          <div class="threshold-grid">
+            <div class="threshold-cell">
+              <div class="data-label">SUM (5% TE)</div>
+              <div class="threshold-val" id="val-sum" style="color: var(--tertiary);">Rp13,25 Jt</div>
+            </div>
+            <div class="threshold-cell">
+              <div class="data-label">Tolerable Error</div>
+              <div class="threshold-val" id="val-te" style="color: var(--warning);">Rp265,00 Jt</div>
+            </div>
+            <div class="threshold-cell">
+              <div class="data-label">Planning Mat. (6%)</div>
+              <div class="threshold-val" id="val-pm" style="color: var(--error);">Rp442,00 Jt</div>
+            </div>
+          </div>
+
+          <!-- Benchmark EBT Sensitivity Control -->
+          <div class="well slider-control">
+            <div class="slider-header">
+              <label for="slider-ebt" class="data-label">Tolok Ukur Benchmark EBT (Simulasi Sensitivitas)</label>
+              <span class="data-label" id="ebt-display" style="color: var(--primary);">Rp7.370.000.000</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" id="slider-ebt" min="2000000000" max="12000000000" step="10000000" value="7370000000" oninput="onEbtSlider(this.value)">
+              <input type="number" id="input-ebt" min="2000" max="12000" step="10" value="7370" aria-label="Benchmark EBT dalam juta rupiah" class="text-input" style="width: 105px; min-height: 44px; text-align: right; font-family: var(--font-label);" oninput="onEbtNumber(this.value)">
+            </div>
+            <div style="font-size: 0.75rem; color: var(--on-surface-variant);">
+              Nilai kanan dalam <strong>Rp Juta</strong> (baku KKP: <span style="font-family: var(--font-label);">7370</span> = Rp7,37 Miliar).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Audit Adjustments Panel -->
+      <section class="panel" aria-label="Panel Kontrol Penyesuaian Audit">
+        <div class="panel-header">
+          <div>
+            <span class="data-label">Schedule of Proposed AJE &amp; Pengungkapan</span>
+            <h2 class="panel-title">Panel Kontrol Penyesuaian Audit</h2>
+          </div>
+          <span class="status-chip chip-amber" id="aje-counter-chip">0 / 6 Disetujui</span>
+        </div>
+
+        <div class="aje-list" id="aje-controls-container">
+          <!-- Populated & updated cleanly via JS -->
+        </div>
+
+        <div class="inline-feedback" id="control-feedback" aria-live="polite" style="margin-top: var(--space-sm);"></div>
+      </section>
+    </aside>
+
+    <!-- MIDDLE ROW: LEAD SCHEDULE B-1 (5 COLS) & WATERFALL/MATERIALITY CHART (7 COLS) -->
+    <section class="panel span-5" aria-label="Kertas Kerja Lead Schedule Piutang Usaha B-1">
+      <div class="panel-header">
+        <div>
+          <span class="data-label">Kertas Kerja Pemeriksaan · Index B-1</span>
+          <h2 class="panel-title">Lead Schedule Piutang Usaha</h2>
+        </div>
+        <span class="status-chip chip-cyan" id="lead-status-chip">Perlu Penyesuaian</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Akun</th>
+              <th class="num">Per Buku</th>
+              <th class="num">AJE (Dr/Cr)</th>
+              <th class="num">Per Audit</th>
+            </tr>
+          </thead>
+          <tbody id="lead-schedule-body">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="well" style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-xs);">
+        <div class="data-label">Ringkasan Dampak Salah Saji (SA 450)</div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
+          <span>Salah Saji Bruto Absolut Belum Disesuaikan:</span>
+          <strong class="num" id="sum-gross-abs">Rp212.753.840</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
+          <span>Dampak Bersih Terhadap Laba Sebelum Pajak:</span>
+          <strong class="num" id="sum-net-ebt">Rp160.564.840</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
+          <span>Rasio Salah Saji Bersih / Tolerable Error:</span>
+          <strong class="num" id="sum-te-ratio">60,6% TE</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel span-7" aria-label="Grafik Rekonstruksi Saldo dan Batas Materialitas">
+      <div class="panel-header">
+        <div>
+          <span class="data-label">Telemetri Visual &amp; Analisis Dampak</span>
+          <h2 class="panel-title" id="chart-heading">Jembatan Koreksi Nilai Realisasi Bersih (Rp Juta)</h2>
+        </div>
+        <div style="display: flex; gap: var(--space-xs);">
+          <button type="button" class="btn btn-sm btn-ghost-active" id="tab-chart-bridge" onclick="setChartMode('bridge')">Jembatan NRV</button>
+          <button type="button" class="btn btn-sm" id="tab-chart-sum" onclick="setChartMode('sum')">Vs Ambang SA 450</button>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="auditChart"></canvas>
+      </div>
+    </section>
+
+    <!-- BOTTOM ROW: 9 BALANCE-RELATED AUDIT OBJECTIVES TABLE -->
+    <section class="panel span-12" aria-label="Tabel Pengujian 9 Tujuan Audit Saldo Arens Bab 16">
+      <div class="panel-header">
+        <div>
+          <span class="data-label">Kerangka Metodologi Arens, Elder, Beasley (Bab 16 · Tabel 16-5)</span>
+          <h2 class="panel-title">Matriks Pengujian 9 Tujuan Audit Saldo (Balance-Related Audit Objectives)</h2>
+        </div>
+        <span class="status-chip chip-cyan" id="obj-summary-chip">5 Terverifikasi · 4 Memerlukan Tindak Lanjut</span>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-pills" role="group" aria-label="Filter Status Tujuan Audit">
+          <button type="button" class="btn btn-sm btn-ghost-active" data-filter="all" onclick="setObjectiveFilter('all')">Semua (9)</button>
+          <button type="button" class="btn btn-sm" data-filter="pending" onclick="setObjectiveFilter('pending')">Ada Temuan / Belum Koreksi</button>
+          <button type="button" class="btn btn-sm" data-filter="clear" onclick="setObjectiveFilter('clear')">Terverifikasi / Terkoreksi</button>
+        </div>
+
+        <div class="search-group">
+          <label for="obj-search" class="data-label">Cari Tujuan, KKP, atau Prosedur</label>
+          <input type="search" id="obj-search" class="text-input" placeholder="Misal: Cutoff, B-4, Fidusia..." oninput="onObjectiveSearch(this.value)">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tujuan Audit Saldo (Arens Bab 16)</th>
+              <th>Prosedur Uji Terinci Utama</th>
+              <th>Ref KKP</th>
+              <th>Stasiun Aparatus</th>
+              <th>Temuan &amp; Dampak Audit</th>
+              <th>Status Pengujian (Live)</th>
+            </tr>
+          </thead>
+          <tbody id="objectives-table-body">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="source-footer span-12">
+      <span>Sumber: Arens, Elder &amp; Beasley (2023), <em>Auditing and Assurance Services</em> Ed. ke-18 Bab 16; Kertas Kerja KAP PT HNE (B-1 s/d B-6) &amp; Memorandum Temuan Audit (SPAP/ISA, PSAK 71 &amp; 72).</span>
+      <span>Catatan Independensi (IAPI/IESBA): Pembukuan AJE &amp; pengungkapan CALK sepenuhnya wewenang manajemen PT HNE.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. GROUNDED DOMAIN DATA (PT Hillsburg Nusantara Eksekutif - FY 2023)
+    // =========================================================================
+    const BASE_BOOK_GROSS_AR = 20196800000;
+    const BASE_BOOK_ALLOWANCE = 1240000000; // Credit balance stored positive for math, displayed in parentheses
+    const DEFAULT_EBT = 7370000000;
+
+    const AJE_ITEMS = [
+      {
+        id: `aje01`,
+        code: `AJE 01`,
+        title: `Pembatalan FOB Destination Prematur — PT Atwater Mega`,
+        journal: `Dr. Penjualan Rp26.003.000 / Cr. Piutang Usaha Rp26.003.000`,
+        ref: `B-3.1 · PSAK 72 / SA 500`,
+        grossDelta: -26003000,
+        allowDelta: 0,
+        ebtDelta: -26003000,
+        absImpact: 26003000,
+        isDisclosure: false,
+        station: `cutoff`,
+        detail: `Faktur INV-2023-11995 dicatat Des 2023; barang baru dikirim 2–3 Jan 2024.`
+      },
+      {
+        id: `aje02a`,
+        code: `AJE 02a`,
+        title: `Pembatalan Faktur Pisah Batas — SJ-2168 &amp; SJ-2169`,
+        journal: `Dr. Penjualan Rp48.500.000 / Cr. Piutang Usaha Rp48.500.000`,
+        ref: `B-2.1 · PSAK 72 / SA 330`,
+        grossDelta: -48500000,
+        allowDelta: 0,
+        ebtDelta: -48500000,
+        absImpact: 48500000,
+        isDisclosure: false,
+        station: `cutoff`,
+        detail: `Pengiriman keluar gudang terjadi Januari 2024 namun difakturkan 31 Des 2023.`
+      },
+      {
+        id: `aje02b`,
+        code: `AJE 02b`,
+        title: `Akrual Pengiriman Akhir Tahun — SJ-2166 (30 Des 2023)`,
+        journal: `Dr. Piutang Usaha Rp18.200.000 / Cr. Penjualan Rp18.200.000`,
+        ref: `B-2.2 · PSAK 72 / SA 330`,
+        grossDelta: 18200000,
+        allowDelta: 0,
+        ebtDelta: 18200000,
+        absImpact: 18200000,
+        isDisclosure: false,
+        station: `cutoff`,
+        detail: `Barang diserahkan 30 Des 2023 tetapi terlambat dicatat ke periode 2024.`
+      },
+      {
+        id: `aje03`,
+        code: `AJE 03`,
+        title: `Penghapusan Piutang Debitur Pailit — Christopher Teknik`,
+        journal: `Dr. Penyisihan Piutang Rp15.789.000 / Cr. Piutang Usaha Rp15.789.000`,
+        ref: `B-4.1 · PSAK 71 / SA 500`,
+        grossDelta: -15789000,
+        allowDelta: -15789000,
+        ebtDelta: 0,
+        absImpact: 15789000,
+        isDisclosure: false,
+        station: `purge`,
+        detail: `Debitur resmi diputuskan pailit sejak Nov 2023; NRV netral namun wajib dihapusbukukan.`
+      },
+      {
+        id: `aje04`,
+        code: `AJE 04`,
+        title: `Penambahan Cadangan Penurunan Nilai (Aging ECL Matrix)`,
+        journal: `Dr. Beban Kerugian Piutang Rp104.261.840 / Cr. Penyisihan Rp104.261.840`,
+        ref: `B-4.2 · PSAK 71 / SA 540`,
+        grossDelta: 0,
+        allowDelta: 104261840,
+        ebtDelta: -104261840,
+        absImpact: 104261840,
+        isDisclosure: false,
+        station: `ecl`,
+        detail: `Kekurangan estimasi Expected Credit Loss (ECL) berdasarkan evaluasi umur piutang.`
+      },
+      {
+        id: `calk06`,
+        code: `CALK #6`,
+        title: `Pengungkapan Agunan Fidusia — PT Bank Mandiri (Persero) Tbk`,
+        journal: `Pengungkapan Catatan Atas Laporan Keuangan No. 6 (Rp5.000.000.000)`,
+        ref: `B-6 · PSAK 60 / SA 700`,
+        grossDelta: 0,
+        allowDelta: 0,
+        ebtDelta: 0,
+        absImpact: 0,
+        isDisclosure: true,
+        station: `fidusia`,
+        detail: `Piutang usaha Rp5 Miliar dijaminkan sebagai agunan fasilitas kredit modal kerja.`
+      }
+    ];
+
+    const STATION_META = {
+      gantry: {
+        kkp: `Ref KKP: B-1 / B-3 · Tujuan: Detail Tie-In & Existence`,
+        title: `Rel Gantry & Kereta Pemilah Stratifikasi (258 Debitur)`,
+        desc: `Karena Control Risk dinilai Tinggi dan Planned Detection Risk (PDR) Rendah, kereta stratifikasi menyortir 100% akun > Rp100 juta (37 debitur) untuk konfirmasi positif wajib serta sampel statistik untuk sisa populasi (saldo awal Rp20.196.800.000).`,
+        badge: `Populasi: 258 Debitur`
+      },
+      cutoff: {
+        kkp: `Ref KKP: B-2.1, B-2.2, B-3.1 · Tujuan: Existence, Completeness & Cutoff`,
+        title: `Gerbang Pisah Batas FOB Destination & Sensor Optik Cutoff`,
+        desc: `Gate-01 menolak pengakuan prematur PT Atwater Mega (-Rp26.003.000), sensor optik menyaring faktur SJ-2168/2169 yang dikirim Jan 2024 (-Rp48.500.000), dan piston injeksi menambahkan akrual pengiriman SJ-2166 per 30 Des 2023 (+Rp18.200.000).`,
+        badge: `Dampak Bersih Cutoff: -Rp56,30 Jt`
+      },
+      purge: {
+        kkp: `Ref KKP: B-4.1 · Tujuan: Realizable Value (Write-Off Pailit)`,
+        title: `Katup Pembuangan Pailit — Christopher Teknik (AJE 03)`,
+        desc: `Menghapusbukukan piutang macet permanen sebesar Rp15.789.000 dari debitur yang dinyatakan pailit sejak November 2023. Menurunkan Piutang Bruto dan Penyisihan secara seimbang sehingga berdampak netral pada NRV.`,
+        badge: `Write-Off: Rp15,79 Jt`
+      },
+      ecl: {
+        kkp: `Ref KKP: B-4.2 · Tujuan: Realizable Value (Estimasi ECL / SA 540)`,
+        title: `Silinder Redaman Cadangan ECL 5 Kompartemen (AJE 04)`,
+        desc: `Menekan piston hidrolik untuk menyesuaikan kekurangan penyisihan kerugian kredit ekspektasian (ECL) sebesar Rp104.261.840, sehingga saldo Penyisihan akhir mencapai Rp1.328.472.840 (setelah write-off AJE 03).`,
+        badge: `Tambah Cadangan: +Rp104,26 Jt`
+      },
+      nrv: {
+        kkp: `Ref KKP: B-1 Lead Schedule · Tujuan: Net Realizable Value`,
+        title: `Tabung Fluida Nilai Realisasi Bersih (NRV Sight-Glass)`,
+        desc: `Menampilkan tinggi kolom fluida Piutang Bersih yang dapat direalisasikan. Dari Rp18.956.800.000 (Per Buku) turun menjadi Rp18.796.235.160 (Per Audit) setelah seluruh koreksi dibukukan.`,
+        badge: `Target Per Audit: Rp18,80 M`
+      },
+      fidusia: {
+        kkp: `Ref KKP: B-6 & CALK No. 6 · Tujuan: Rights & Presentation/Disclosure`,
+        title: `Klem Pengunci Agunan Fidusia Bank Mandiri (Rp5.000.000.000)`,
+        desc: `Mengunci status pembatasan hak atas piutang yang dijaminkan ke PT Bank Mandiri (Persero) Tbk. Wajib diungkapkan di CALK No. 6; kelalaian pengungkapan memicu Opini Wajar dengan Pengecualian (SA 705).`,
+        badge: `Agunan Fidusia: Rp5,00 M`
+      }
+    };
+
+    const OBJECTIVES_DATA = [
+      {
+        num: 1,
+        name: `Detail Tie-In (Kecocokan Rincian)`,
+        procedure: `Rekonsiliasi Aged Trial Balance (258 akun) ke Buku Besar (11200) & footing dengan software audit.`,
+        ref: `B-1`,
+        station: `gantry`,
+        stationLabel: `Rel Gantry`,
+        finding: `Saldo awal Per Buku cocok sempurna (Rp20.196.800.000).`,
+        requiredAjes: []
+      },
+      {
+        num: 2,
+        name: `Existence (Keberadaan)`,
+        procedure: `Konfirmasi positif 100% akun > Rp100 jt (37 debitur) + sampel statistik serta prosedur alternatif.`,
+        ref: `B-3 / B-3.1`,
+        station: `cutoff`,
+        stationLabel: `Gerbang Cutoff`,
+        finding: `Penjualan prematur FOB Destination PT Atwater Mega (-Rp26.003.000, AJE 01).`,
+        requiredAjes: [`aje01`]
+      },
+      {
+        num: 3,
+        name: `Completeness (Kelengkapan)`,
+        procedure: `Telusur sampel subledger ke Aged Trial Balance & uji pengiriman barang akhir tahun (Surat Jalan).`,
+        ref: `B-2.2`,
+        station: `cutoff`,
+        stationLabel: `Piston Injeksi`,
+        finding: `Pengiriman SJ-2166 tanggal 30 Des 2023 terlambat dicatat (+Rp18.200.000, AJE 02b).`,
+        requiredAjes: [`aje02b`]
+      },
+      {
+        num: 4,
+        name: `Accuracy (Keakuratan)`,
+        procedure: `Verifikasi harga jual ke daftar harga resmi, hitung ulang faktur, & bandingkan balasan konfirmasi.`,
+        ref: `B-2 / B-3`,
+        station: `gantry`,
+        stationLabel: `Rel Gantry`,
+        finding: `Tidak ditemukan selisih harga atau perkalian matematis di luar temuan cutoff.`,
+        requiredAjes: []
+      },
+      {
+        num: 5,
+        name: `Cutoff (Pisah Batas)`,
+        procedure: `Uji 20 transaksi penjualan sebelum & sesudah 31 Des 2023 terhadap tanggal Surat Jalan & syarat FOB.`,
+        ref: `B-2.1 / B-2.2`,
+        station: `cutoff`,
+        stationLabel: `Sensor Optik`,
+        finding: `SJ-2168/2169 keluar Jan 2024 (-Rp48,5M, AJE 02a), Atwater (-Rp26,0M), & SJ-2166 (+Rp18,2M).`,
+        requiredAjes: [`aje01`, `aje02a`, `aje02b`]
+      },
+      {
+        num: 6,
+        name: `Realizable Value (Nilai Realisasi Bersih)`,
+        procedure: `Evaluasi matriks umur piutang (ECL PSAK 71), kas masuk pasca neraca, & status hukum debitur.`,
+        ref: `B-4 / B-4.1 / B-4.2`,
+        station: `ecl`,
+        stationLabel: `Katup Pailit & ECL`,
+        finding: `Debitur pailit Christopher Teknik (Rp15,79M, AJE 03) & kurang cadangan ECL (Rp104,26M, AJE 04).`,
+        requiredAjes: [`aje03`, `aje04`]
+      },
+      {
+        num: 7,
+        name: `Classification (Klasifikasi)`,
+        procedure: `Telaah daftar piutang untuk pemisahan piutang usaha, wesel tagih, saldo kredit, & pihak berelasi.`,
+        ref: `B-1 / B-5`,
+        station: `nrv`,
+        stationLabel: `Tabung NRV`,
+        finding: `Klasifikasi piutang usaha lancar telah sesuai dengan SAK.`,
+        requiredAjes: []
+      },
+      {
+        num: 8,
+        name: `Rights (Hak & Kepemilikan)`,
+        procedure: `Inspeksi risalah rapat direksi, perjanjian fasilitas kredit, & konfirmasi bank terkait agunan.`,
+        ref: `B-6`,
+        station: `fidusia`,
+        stationLabel: `Klem Fidusia`,
+        finding: `Piutang usaha senilai Rp5.000.000.000 dijaminkan (fidusia) ke PT Bank Mandiri (Persero) Tbk.`,
+        requiredAjes: [`calk06`]
+      },
+      {
+        num: 9,
+        name: `Presentation & Disclosure (Penyajian)`,
+        procedure: `Review kecukupan pengungkapan kebijakan akuntansi (PSAK 71/72) & daftar pengungkapan CALK.`,
+        ref: `B-6 / CALK #6`,
+        station: `fidusia`,
+        stationLabel: `Klem Fidusia`,
+        finding: `Wajib mencantumkan pengungkapan agunan fidusia Bank Mandiri Rp5 Miliar pada CALK No. 6.`,
+        requiredAjes: [`calk06`]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let appState = {
+      applied: {
+        aje01: false,
+        aje02a: false,
+        aje02b: false,
+        aje03: false,
+        aje04: false,
+        calk06: false
+      },
+      ebtBenchmark: DEFAULT_EBT,
+      selectedStation: `gantry`,
+      objectiveFilter: `all`,
+      objectiveQuery: ``,
+      chartMode: `bridge`
+    };
+
+    let auditChartInstance = null;
+
+    // =========================================================================
+    // 3. FORMATTERS & COMPUTATIONS
+    // =========================================================================
+    function formatRp(amount) {
+      const absVal = Math.round(Math.abs(amount));
+      const formatted = absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, `.`);
+      if (amount < 0) return `(Rp${formatted})`;
+      return `Rp${formatted}`;
+    }
+
+    function formatSignedRp(amount) {
+      const absVal = Math.round(Math.abs(amount));
+      const formatted = absVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, `.`);
+      if (amount < 0) return `-Rp${formatted}`;
+      if (amount > 0) return `+Rp${formatted}`;
+      return `Rp0`;
+    }
+
+    function formatMillions(amount) {
+      const m = amount / 1000000;
+      const absM = Math.abs(m).toFixed(2).replace(`.`, `,`);
+      return m < 0 ? `-Rp${absM} Jt` : `Rp${absM} Jt`;
+    }
+
+    function computeMateriality(ebt) {
+      if (Math.round(ebt) === DEFAULT_EBT) {
+        return {
+          pm: 442000000,
+          te: 265000000,
+          sum: 13250000
+        };
+      }
+      const pm = Math.round(ebt * 0.06);
+      const te = Math.round(pm * 0.60);
+      const sum = Math.round(te * 0.05);
+      return { pm, te, sum };
+    }
+
+    function computeAuditMetrics() {
+      let grossDebitAje = 0;
+      let grossCreditAje = 0;
+      let allowDebitAje = 0;
+      let allowCreditAje = 0;
+
+      let unadjustedNetEbt = 0;
+      let unadjustedGrossAbs = 0;
+      let appliedCount = 0;
+
+      for (let i = 0; i < AJE_ITEMS.length; i++) {
+        const item = AJE_ITEMS[i];
+        const isOn = !!appState.applied[item.id];
+        if (isOn) {
+          appliedCount++;
+          if (item.grossDelta > 0) grossDebitAje += item.grossDelta;
+          if (item.grossDelta < 0) grossCreditAje += Math.abs(item.grossDelta);
+          if (item.allowDelta < 0) allowDebitAje += Math.abs(item.allowDelta);
+          if (item.allowDelta > 0) allowCreditAje += item.allowDelta;
+        } else {
+          // Remaining misstatement when NOT adjusted
+          // Note: ebtDelta is the adjustment (-26M means books are overstated by +26M)
+          unadjustedNetEbt += -item.ebtDelta;
+          unadjustedGrossAbs += item.absImpact;
+        }
+      }
+
+      const currentGrossAr = BASE_BOOK_GROSS_AR + grossDebitAje - grossCreditAje;
+      const currentAllowance = BASE_BOOK_ALLOWANCE - allowDebitAje + allowCreditAje;
+      const currentNrv = currentGrossAr - currentAllowance;
+      const baseNrv = BASE_BOOK_GROSS_AR - BASE_BOOK_ALLOWANCE;
+      const nrvDeltaFromBook = currentNrv - baseNrv;
+
+      const mat = computeMateriality(appState.ebtBenchmark);
+      const disclosureOk = !!appState.applied.calk06;
+
+      // Opinion evaluation (SA 700 / SA 705)
+      const absNetEbt = Math.abs(unadjustedNetEbt);
+      const exceedsSum = absNetEbt > mat.sum || unadjustedGrossAbs > mat.sum;
+      const exceedsPm = absNetEbt > mat.pm;
+
+      let opinionStatus = `unmodified`;
+      let opinionTitle = `Wajar Tanpa Pengecualian (SA 700)`;
+      let opinionReason = `Salah saji tidak disesuaikan Rp0 ≤ SUM & CALK #6 terungkap`;
+
+      if (exceedsPm) {
+        opinionStatus = `qualified`;
+        opinionTitle = `Tidak Wajar / Wajar dgn Pengecualian`;
+        opinionReason = `Salah saji ${formatRp(absNetEbt)} melampaui PM (${formatRp(mat.pm)})`;
+      } else if (exceedsSum && !disclosureOk) {
+        opinionStatus = `qualified`;
+        opinionTitle = `Wajar dengan Pengecualian (SA 705)`;
+        opinionReason = `Salah saji ${formatRp(absNetEbt)} > SUM & CALK Fidusia belum diungkap`;
+      } else if (exceedsSum) {
+        opinionStatus = `qualified`;
+        opinionTitle = `Wajar dengan Pengecualian (SA 705)`;
+        opinionReason = `Salah saji tersisa ${formatMillions(unadjustedGrossAbs)} > batas SUM (${formatMillions(mat.sum)})`;
+      } else if (!disclosureOk) {
+        opinionStatus = `qualified`;
+        opinionTitle = `Wajar dengan Pengecualian (SA 705)`;
+        opinionReason = `Agunan fidusia Rp5 Miliar belum diungkap di CALK No. 6`;
+      }
+
+      return {
+        grossDebitAje,
+        grossCreditAje,
+        allowDebitAje,
+        allowCreditAje,
+        currentGrossAr,
+        currentAllowance,
+        currentNrv,
+        nrvDeltaFromBook,
+        unadjustedNetEbt,
+        unadjustedGrossAbs,
+        appliedCount,
+        mat,
+        disclosureOk,
+        opinionStatus,
+        opinionTitle,
+        opinionReason
+      };
+    }
+
+    // =========================================================================
+    // 4. RENDERING & INTERACTIVE UPDATES
+    // =========================================================================
+    function renderAjeControls() {
+      const container = document.getElementById(`aje-controls-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < AJE_ITEMS.length; i++) {
+        const item = AJE_ITEMS[i];
+        const isOn = !!appState.applied[item.id];
+        const amountText = item.isDisclosure
+          ? `Rp5.000.000.000`
+          : (item.id === `aje03` ? `-Rp15.789.000 (Netral NRV)` : formatSignedRp(item.grossDelta !== 0 ? item.grossDelta : -item.allowDelta));
+
+        const stateClass = isOn ? `is-active` : `is-pending`;
+        const badgeClass = isOn ? `chip-sage` : `chip-amber`;
+        const badgeLabel = isOn ? (item.isDisclosure ? `Terungkap` : `Dibukukan`) : `Belum Koreksi`;
+
+        html += `
+          <div class="aje-item ${stateClass}">
+            <div class="aje-row-top">
+              <div class="aje-info">
+                <div class="aje-code-line">
+                  <span class="data-label" style="color: var(--primary);">${item.code}</span>
+                  <span class="status-chip ${badgeClass}" style="padding: 1px 6px;">${badgeLabel}</span>
+                  <span class="data-label">${item.ref}</span>
+                </div>
+                <div class="aje-title">${item.title}</div>
+                <div class="aje-journal">${item.journal}</div>
+              </div>
+              <div class="aje-right">
+                <div class="aje-amount" style="color: ${isOn ? `var(--tertiary)` : `var(--warning)`};">${amountText}</div>
+                <button
+                  type="button"
+                  class="switch-btn"
+                  role="switch"
+                  aria-checked="${isOn ? `true` : `false`}"
+                  aria-label="Toggle ${item.code} ${item.title}"
+                  onclick="toggleAje('${item.id}')"
+                >
+                  <span class="switch-track"><span class="switch-thumb"></span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function updateKpis(m) {
+      const kpiGross = document.getElementById(`kpi-gross-ar`);
+      const kpiGrossDelta = document.getElementById(`kpi-gross-delta`);
+      const kpiAllow = document.getElementById(`kpi-allowance`);
+      const kpiAllowDelta = document.getElementById(`kpi-allowance-delta`);
+      const kpiNrv = document.getElementById(`kpi-nrv`);
+      const kpiNrvDelta = document.getElementById(`kpi-nrv-delta`);
+      const kpiOpCard = document.getElementById(`kpi-opinion-card`);
+      const kpiOpTitle = document.getElementById(`kpi-opinion-title`);
+      const kpiOpReason = document.getElementById(`kpi-opinion-reason`);
+
+      if (kpiGross) kpiGross.textContent = formatRp(m.currentGrossAr);
+      if (kpiGrossDelta) {
+        const grossDiff = m.currentGrossAr - BASE_BOOK_GROSS_AR;
+        kpiGrossDelta.textContent = grossDiff === 0 ? `Per Buku (258 Debitur)` : `Mutasi Audit: ${formatSignedRp(grossDiff)}`;
+        kpiGrossDelta.className = `metric-delta ${grossDiff === 0 ? `` : `is-cyan`}`;
+      }
+
+      if (kpiAllow) kpiAllow.textContent = formatRp(-m.currentAllowance);
+      if (kpiAllowDelta) {
+        const ratio = ((m.currentAllowance / m.currentGrossAr) * 100).toFixed(2).replace(`.`, `,`);
+        kpiAllowDelta.textContent = `Rasio Cadangan: ${ratio}% Bruto`;
+        kpiAllowDelta.className = `metric-delta ${m.currentAllowance > BASE_BOOK_ALLOWANCE ? `is-positive` : `is-warning`}`;
+      }
+
+      if (kpiNrv) kpiNrv.textContent = formatRp(m.currentNrv);
+      if (kpiNrvDelta) {
+        kpiNrvDelta.textContent = m.nrvDeltaFromBook === 0 ? `Belum Ada Koreksi NRV` : `Koreksi NRV: ${formatSignedRp(m.nrvDeltaFromBook)}`;
+        kpiNrvDelta.className = `metric-delta ${m.nrvDeltaFromBook === 0 ? `is-warning` : `is-cyan`}`;
+      }
+
+      if (kpiOpCard && kpiOpTitle && kpiOpReason) {
+        kpiOpCard.classList.remove(`opinion-qualified`, `opinion-unmodified`);
+        kpiOpCard.classList.add(m.opinionStatus === `unmodified` ? `opinion-unmodified` : `opinion-qualified`);
+        kpiOpTitle.textContent = m.opinionTitle;
+        kpiOpReason.textContent = m.opinionReason;
+        kpiOpReason.className = `metric-delta ${m.opinionStatus === `unmodified` ? `is-positive` : `is-error`}`;
+      }
+
+      const counterChip = document.getElementById(`aje-counter-chip`);
+      if (counterChip) {
+        counterChip.textContent = `${m.appliedCount} / 6 Disetujui`;
+        counterChip.className = `status-chip ${m.appliedCount === 6 ? `chip-sage` : `chip-amber`}`;
+      }
+    }
+
+    function updateDial(m) {
+      const valSum = document.getElementById(`val-sum`);
+      const valTe = document.getElementById(`val-te`);
+      const valPm = document.getElementById(`val-pm`);
+      const lblSum = document.getElementById(`dial-lbl-sum`);
+      const lblTe = document.getElementById(`dial-lbl-te`);
+      const lblPm = document.getElementById(`dial-lbl-pm`);
+      const readout = document.getElementById(`dial-readout-val`);
+      const needle = document.getElementById(`dial-needle`);
+
+      if (valSum) valSum.textContent = formatMillions(m.mat.sum);
+      if (valTe) valTe.textContent = formatMillions(m.mat.te);
+      if (valPm) valPm.textContent = formatMillions(m.mat.pm);
+
+      if (lblSum) lblSum.textContent = `SUM ${(m.mat.sum / 1000000).toFixed(1).replace(`.`, `,`)}M`;
+      if (lblTe) lblTe.textContent = `TE ${Math.round(m.mat.te / 1000000)}M`;
+      if (lblPm) lblPm.textContent = `PM ${Math.round(m.mat.pm / 1000000)}M`;
+
+      const absMis = Math.abs(m.unadjustedNetEbt);
+      if (readout) {
+        readout.textContent = formatRp(absMis);
+        if (absMis <= m.mat.sum && m.unadjustedGrossAbs <= m.mat.sum) {
+          readout.setAttribute(`fill`, `var(--tertiary)`);
+        } else if (absMis <= m.mat.te) {
+          readout.setAttribute(`fill`, `var(--warning)`);
+        } else {
+          readout.setAttribute(`fill`, `var(--error)`);
+        }
+      }
+
+      // Piecewise angular map matching SVG arc ticks:
+      // 0 -> -105°, SUM -> -65°, TE -> +35°, PM -> +80°, >= 1.25*PM -> +105°
+      let angle = -105;
+      const valForNeedle = absMis > 0 ? absMis : (m.unadjustedGrossAbs > 0 ? m.unadjustedGrossAbs : 0);
+      if (valForNeedle <= 0) {
+        angle = -105;
+      } else if (valForNeedle <= m.mat.sum) {
+        angle = -105 + (valForNeedle / m.mat.sum) * 40;
+      } else if (valForNeedle <= m.mat.te) {
+        angle = -65 + ((valForNeedle - m.mat.sum) / Math.max(1, m.mat.te - m.mat.sum)) * 100;
+      } else if (valForNeedle <= m.mat.pm) {
+        angle = 35 + ((valForNeedle - m.mat.te) / Math.max(1, m.mat.pm - m.mat.te)) * 45;
+      } else {
+        const excess = Math.min(1, (valForNeedle - m.mat.pm) / Math.max(1, m.mat.pm * 0.35));
+        angle = 80 + excess * 25;
+      }
+
+      if (needle) {
+        needle.style.transform = `rotate(${angle.toFixed(1)}deg)`;
+      }
+    }
+
+    function updateIsometricRig(m) {
+      // 1. Gantry carriage glides smoothly when audit progresses
+      const carriage = document.getElementById(`rig-carriage`);
+      if (carriage) {
+        const shift = m.appliedCount * 16;
+        carriage.setAttribute(`transform`, `translate(${shift}, ${(shift * 0.577).toFixed(1)})`);
+      }
+
+      // 2. Gate-01 (AJE 01)
+      const gate01 = document.getElementById(`rig-gate-aje01`);
+      const lblGate01 = document.getElementById(`lbl-gate01`);
+      if (gate01 && lblGate01) {
+        if (appState.applied.aje01) {
+          gate01.setAttribute(`transform`, `translate(0, 15)`);
+          lblGate01.textContent = `GATE-01: DIBATALKAN`;
+          lblGate01.setAttribute(`fill`, `var(--tertiary)`);
+        } else {
+          gate01.setAttribute(`transform`, `translate(0, 0)`);
+          lblGate01.textContent = `GATE-01: -26,0M`;
+          lblGate01.setAttribute(`fill`, `var(--warning)`);
+        }
+      }
+
+      // 3. Optical Cutoff Sensor (AJE 02a)
+      const laser02a = document.getElementById(`rig-laser-aje02a`);
+      const lbl02a = document.getElementById(`lbl-optic02a`);
+      if (laser02a && lbl02a) {
+        if (appState.applied.aje02a) {
+          laser02a.setAttribute(`stroke`, `var(--tertiary)`);
+          laser02a.removeAttribute(`stroke-dasharray`);
+          lbl02a.textContent = `CUTOFF SJ: TERKOREKSI`;
+          lbl02a.setAttribute(`fill`, `var(--tertiary)`);
+        } else {
+          laser02a.setAttribute(`stroke`, `var(--error)`);
+          laser02a.setAttribute(`stroke-dasharray`, `4 3`);
+          lbl02a.textContent = `CUTOFF SJ: -48,5M`;
+          lbl02a.setAttribute(`fill`, `var(--error)`);
+        }
+      }
+
+      // 4. Accrual Plunger (AJE 02b)
+      const plunger = document.getElementById(`rig-plunger-aje02b`);
+      const lbl02b = document.getElementById(`lbl-inj02b`);
+      if (plunger && lbl02b) {
+        if (appState.applied.aje02b) {
+          plunger.setAttribute(`transform`, `translate(0, 12)`);
+          lbl02b.textContent = `INJ SJ-2166: MASUK`;
+          lbl02b.setAttribute(`fill`, `var(--tertiary)`);
+        } else {
+          plunger.setAttribute(`transform`, `translate(0, -10)`);
+          lbl02b.textContent = `INJ SJ-2166: +18,2M`;
+          lbl02b.setAttribute(`fill`, `var(--on-surface-variant)`);
+        }
+      }
+
+      // 5. Insolvency Purge Valve (AJE 03)
+      const valve03 = document.getElementById(`rig-valve-aje03`);
+      const lbl03 = document.getElementById(`lbl-purge03`);
+      if (valve03 && lbl03) {
+        if (appState.applied.aje03) {
+          valve03.setAttribute(`transform`, `translate(335,342) rotate(45)`);
+          lbl03.textContent = `KATUP PAILIT: DIHAPUS`;
+          lbl03.setAttribute(`fill`, `var(--tertiary)`);
+        } else {
+          valve03.setAttribute(`transform`, `translate(335,342) rotate(0)`);
+          lbl03.textContent = `KATUP PAILIT: -15,79M`;
+          lbl03.setAttribute(`fill`, `var(--warning)`);
+        }
+      }
+
+      // 6. Hydraulic ECL Piston (AJE 04)
+      const piston04 = document.getElementById(`rig-piston-aje04`);
+      const lbl04 = document.getElementById(`lbl-ecl04`);
+      if (piston04 && lbl04) {
+        if (appState.applied.aje04) {
+          piston04.setAttribute(`transform`, `translate(0, 18)`);
+          lbl04.textContent = `SILINDER ECL: TERKOREKSI`;
+          lbl04.setAttribute(`fill`, `var(--tertiary)`);
+        } else {
+          piston04.setAttribute(`transform`, `translate(0, 0)`);
+          lbl04.textContent = `SILINDER ECL: +104,26M`;
+          lbl04.setAttribute(`fill`, `var(--warning)`);
+        }
+      }
+
+      // 7. NRV Sight-Glass Fluid Level & Readout
+      const nrvBody = document.getElementById(`rig-nrv-body`);
+      const nrvTop = document.getElementById(`rig-nrv-top`);
+      const allowBody = document.getElementById(`rig-allow-body`);
+      const allowTop = document.getElementById(`rig-allow-top`);
+      const svgNrvReadout = document.getElementById(`svg-nrv-readout`);
+
+      // Map NRV (18.75B .. 19.05B) onto fluid top Y (240 down .. 216 up)
+      const nrvTopY = Math.round(234 - ((m.currentNrv - 18780000000) / 220000000) * 18);
+      const clampedNrvY = Math.max(214, Math.min(242, nrvTopY));
+      const allowThickness = appState.applied.aje04 ? 22 : 16;
+      const allowTopY = clampedNrvY - allowThickness;
+
+      if (nrvBody && nrvTop) {
+        nrvBody.setAttribute(`d`, `M545,${clampedNrvY} L545,364 A50,22 0 0,0 645,364 L645,${clampedNrvY} Z`);
+        nrvBody.setAttribute(`fill`, m.opinionStatus === `unmodified` ? `url(#fluidSageGrad)` : `url(#fluidCyanGrad)`);
+        nrvTop.setAttribute(`cy`, clampedNrvY);
+        nrvTop.setAttribute(`fill`, m.opinionStatus === `unmodified` ? `var(--tertiary)` : `var(--primary)`);
+      }
+
+      if (allowBody && allowTop) {
+        allowBody.setAttribute(`d`, `M545,${allowTopY} L545,${clampedNrvY} A50,22 0 0,0 645,${clampedNrvY} L645,${allowTopY} Z`);
+        allowTop.setAttribute(`cy`, allowTopY);
+      }
+
+      if (svgNrvReadout) {
+        const mVal = (m.currentNrv / 1000000).toFixed(1).replace(`.`, `,`);
+        svgNrvReadout.textContent = `Rp${mVal} Jt`;
+        svgNrvReadout.setAttribute(`fill`, m.opinionStatus === `unmodified` ? `var(--tertiary)` : `var(--primary)`);
+      }
+
+      // 8. Bank Mandiri Fidusia Interlock Pin (CALK No. 6)
+      const pin06 = document.getElementById(`rig-pin-calk06`);
+      const lblFid = document.getElementById(`lbl-fidusia`);
+      const lblFidSub = document.getElementById(`lbl-fidusia-sub`);
+      if (pin06 && lblFid && lblFidSub) {
+        const rects = pin06.querySelectorAll(`rect, circle`);
+        if (appState.applied.calk06) {
+          pin06.setAttribute(`transform`, `translate(-6, 12)`);
+          rects.forEach(function(el) { el.setAttribute(`fill`, `var(--tertiary)`); });
+          lblFid.setAttribute(`fill`, `var(--tertiary)`);
+          lblFidSub.textContent = `CALK #6: Diungkap (SA 700)`;
+        } else {
+          pin06.setAttribute(`transform`, `translate(10, -8)`);
+          rects.forEach(function(el) { el.setAttribute(`fill`, `var(--error)`); });
+          lblFid.setAttribute(`fill`, `var(--error)`);
+          lblFidSub.textContent = `CALK #6: Belum Diungkap`;
+        }
+      }
+    }
+
+    function updateLeadSchedule(m) {
+      const tbody = document.getElementById(`lead-schedule-body`);
+      const statusChip = document.getElementById(`lead-status-chip`);
+      const sumGrossAbs = document.getElementById(`sum-gross-abs`);
+      const sumNetEbt = document.getElementById(`sum-net-ebt`);
+      const sumTeRatio = document.getElementById(`sum-te-ratio`);
+
+      if (tbody) {
+        const netGrossAje = m.grossDebitAje - m.grossCreditAje;
+        const netAllowAje = m.allowCreditAje - m.allowDebitAje; // positive means allowance grew
+        const totalNetAje = m.nrvDeltaFromBook;
+
+        tbody.innerHTML = `
+          <tr>
+            <td>
+              <div><strong>11200 · Piutang Usaha Bruto</strong></div>
+              <div class="data-label">Index B-1.1 (Ref B-2)</div>
+            </td>
+            <td class="num">${formatRp(BASE_BOOK_GROSS_AR)}</td>
+            <td class="num" style="color: ${netGrossAje === 0 ? `var(--on-surface-variant)` : `var(--primary)`};">${formatSignedRp(netGrossAje)}</td>
+            <td class="num"><strong>${formatRp(m.currentGrossAr)}</strong></td>
+          </tr>
+          <tr>
+            <td>
+              <div><strong>11210 · Penyisihan Kerugian Piutang</strong></div>
+              <div class="data-label">Index B-1.2 (Ref B-4)</div>
+            </td>
+            <td class="num">${formatRp(-BASE_BOOK_ALLOWANCE)}</td>
+            <td class="num" style="color: ${netAllowAje === 0 ? `var(--on-surface-variant)` : `var(--warning)`};">${formatSignedRp(-netAllowAje)}</td>
+            <td class="num"><strong>${formatRp(-m.currentAllowance)}</strong></td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>PIUTANG USAHA BERSIH (NRV)</strong></td>
+            <td class="num">${formatRp(BASE_BOOK_GROSS_AR - BASE_BOOK_ALLOWANCE)}</td>
+            <td class="num" style="color: ${totalNetAje === 0 ? `var(--on-surface-variant)` : `var(--tertiary)`};">${formatSignedRp(totalNetAje)}</td>
+            <td class="num" style="color: var(--primary);">${formatRp(m.currentNrv)}</td>
+          </tr>
+        `;
+      }
+
+      if (statusChip) {
+        if (m.opinionStatus === `unmodified`) {
+          statusChip.textContent = `Wajar Sesuai SAK`;
+          statusChip.className = `status-chip chip-sage`;
+        } else {
+          statusChip.textContent = `Belum Disajikan Wajar`;
+          statusChip.className = `status-chip chip-amber`;
+        }
+      }
+
+      if (sumGrossAbs) sumGrossAbs.textContent = formatRp(m.unadjustedGrossAbs);
+      if (sumNetEbt) sumNetEbt.textContent = formatRp(Math.abs(m.unadjustedNetEbt));
+      if (sumTeRatio) {
+        const pct = ((Math.abs(m.unadjustedNetEbt) / m.mat.te) * 100).toFixed(1).replace(`.`, `,`);
+        sumTeRatio.textContent = `${pct}% TE`;
+        sumTeRatio.style.color = Math.abs(m.unadjustedNetEbt) > m.mat.sum ? `var(--error)` : `var(--tertiary)`;
+      }
+    }
+
+    function updateObjectivesTable() {
+      const tbody = document.getElementById(`objectives-table-body`);
+      const summaryChip = document.getElementById(`obj-summary-chip`);
+      if (!tbody) return;
+
+      let clearCount = 0;
+      let pendingCount = 0;
+      const rows = [];
+
+      for (let i = 0; i < OBJECTIVES_DATA.length; i++) {
+        const obj = OBJECTIVES_DATA[i];
+        let allClear = true;
+        for (let j = 0; j < obj.requiredAjes.length; j++) {
+          if (!appState.applied[obj.requiredAjes[j]]) {
+            allClear = false;
+            break;
+          }
+        }
+        if (allClear) clearCount++;
+        else pendingCount++;
+
+        const matchesFilter =
+          appState.objectiveFilter === `all` ||
+          (appState.objectiveFilter === `clear` && allClear) ||
+          (appState.objectiveFilter === `pending` && !allClear);
+
+        const q = appState.objectiveQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          obj.name.toLowerCase().includes(q) ||
+          obj.procedure.toLowerCase().includes(q) ||
+          obj.ref.toLowerCase().includes(q) ||
+          obj.finding.toLowerCase().includes(q) ||
+          obj.stationLabel.toLowerCase().includes(q);
+
+        if (!matchesFilter || !matchesSearch) continue;
+
+        const isSelected = appState.selectedStation === obj.station;
+        const badgeClass = allClear ? `chip-sage` : `chip-amber`;
+        const badgeText = allClear
+          ? (obj.requiredAjes.length === 0 ? `Terverifikasi Wajar` : `Terkoreksi &amp; Wajar`)
+          : `Temuan Belum Disesuaikan`;
+
+        rows.push(`
+          <tr class="row-clickable ${isSelected ? `row-selected` : ``}" onclick="selectStation('${obj.station}')">
+            <td class="num">${obj.num}</td>
+            <td><strong>${obj.name}</strong></td>
+            <td>${obj.procedure}</td>
+            <td><span class="data-label" style="color: var(--primary);">${obj.ref}</span></td>
+            <td><span class="status-chip chip-cyan">${obj.stationLabel}</span></td>
+            <td>${obj.finding}</td>
+            <td><span class="status-chip ${badgeClass}">${badgeText}</span></td>
+          </tr>
+        `);
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: var(--space-lg); color: var(--on-surface-variant);">Tidak ada tujuan audit yang cocok dengan filter pencarian. Ubah kata kunci atau pilih "Semua (9)".</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.join(``);
+      }
+
+      if (summaryChip) {
+        summaryChip.textContent = `${clearCount} Wajar / Terkoreksi · ${pendingCount} Perlu Tindak Lanjut`;
+        summaryChip.className = `status-chip ${pendingCount === 0 ? `chip-sage` : `chip-cyan`}`;
+      }
+    }
+
+    function updateChart(m) {
+      const canvas = document.getElementById(`auditChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colText = styles.getPropertyValue(`--on-surface-variant`).trim();
+      const colGrid = styles.getPropertyValue(`--outline-variant`).trim();
+      const colCyan = styles.getPropertyValue(`--data-1`).trim();
+      const colSage = styles.getPropertyValue(`--data-2`).trim();
+      const colAmber = styles.getPropertyValue(`--data-3`).trim();
+      const colCoral = styles.getPropertyValue(`--data-4`).trim();
+      const colErr = styles.getPropertyValue(`--error`).trim();
+
+      const heading = document.getElementById(`chart-heading`);
+      let config;
+
+      if (appState.chartMode === `bridge`) {
+        if (heading) heading.textContent = `Jembatan Koreksi Nilai Realisasi Bersih (Rp Juta)`;
+        const bookNrvM = (BASE_BOOK_GROSS_AR - BASE_BOOK_ALLOWANCE) / 1000000;
+        const d01 = appState.applied.aje01 ? -26.003 : 0;
+        const d02a = appState.applied.aje02a ? -48.500 : 0;
+        const d02b = appState.applied.aje02b ? 18.200 : 0;
+        const d03 = 0; // Write-off neutral on NRV
+        const d04 = appState.applied.aje04 ? -104.262 : 0;
+        const curNrvM = m.currentNrv / 1000000;
+
+        config = {
+          type: `bar`,
+          data: {
+            labels: [`NRV Per Buku`, `AJE 01`, `AJE 02a`, `AJE 02b`, `AJE 03 (Netral)`, `AJE 04 (ECL)`, `NRV Terkini`],
+            datasets: [{
+              label: `Nilai / Mutasi (Rp Juta)`,
+              data: [
+                Number(bookNrvM.toFixed(2)),
+                Number(d01.toFixed(2)),
+                Number(d02a.toFixed(2)),
+                Number(d02b.toFixed(2)),
+                d03,
+                Number(d04.toFixed(2)),
+                Number(curNrvM.toFixed(2))
+              ],
+              backgroundColor: [
+                colCyan,
+                colCoral,
+                colCoral,
+                colSage,
+                colAmber,
+                colCoral,
+                m.opinionStatus === `unmodified` ? colSage : colCyan
+              ],
+              borderRadius: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return ` ${ctx.parsed.y} Juta`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: colText, font: { family: `Geist Mono`, size: 11 } }
+              },
+              y: {
+                grid: { color: colGrid },
+                ticks: {
+                  color: colText,
+                  font: { family: `Geist Mono`, size: 11 },
+                  callback: function(v) { return v.toLocaleString(`id-ID`) + ` Jt`; }
+                }
+              }
+            }
+          }
+        };
+      } else {
+        if (heading) heading.textContent = `Evaluasi Salah Saji Tersisa vs Ambang Batas Materialitas (Rp Juta)`;
+        const netM = Math.abs(m.unadjustedNetEbt) / 1000000;
+        const grossM = m.unadjustedGrossAbs / 1000000;
+        const sumM = m.mat.sum / 1000000;
+        const teM = m.mat.te / 1000000;
+        const pmM = m.mat.pm / 1000000;
+
+        config = {
+          type: `bar`,
+          data: {
+            labels: [`SUM (Trivial)`, `Salah Saji Bersih`, `Salah Saji Bruto Abs.`, `Tolerable Error`, `Planning Materiality`],
+            datasets: [{
+              label: `Nilai (Rp Juta)`,
+              data: [
+                Number(sumM.toFixed(2)),
+                Number(netM.toFixed(2)),
+                Number(grossM.toFixed(2)),
+                Number(teM.toFixed(2)),
+                Number(pmM.toFixed(2))
+              ],
+              backgroundColor: [
+                colSage,
+                netM > sumM ? colAmber : colSage,
+                grossM > sumM ? colCoral : colSage,
+                colCyan,
+                colErr
+              ],
+              borderRadius: 3
+            }]
+          },
+          options: {
+            indexAxis: `y`,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return ` Rp${ctx.parsed.x.toLocaleString(`id-ID`)} Juta`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: colGrid },
+                ticks: {
+                  color: colText,
+                  font: { family: `Geist Mono`, size: 11 },
+                  callback: function(v) { return v + ` Jt`; }
+                }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: colText, font: { family: `Geist Mono`, size: 11 } }
+              }
+            }
+          }
+        };
+      }
+
+      if (auditChartInstance) {
+        auditChartInstance.destroy();
+      }
+      auditChartInstance = new Chart(canvas.getContext(`2d`), config);
+    }
+
+    function updateStationInspector() {
+      const meta = STATION_META[appState.selectedStation] || STATION_META.gantry;
+      const kkp = document.getElementById(`insp-kkp`);
+      const title = document.getElementById(`insp-title`);
+      const desc = document.getElementById(`insp-desc`);
+      const badge = document.getElementById(`insp-badge`);
+
+      if (kkp) kkp.textContent = meta.kkp;
+      if (title) title.textContent = meta.title;
+      if (desc) desc.textContent = meta.desc;
+      if (badge) badge.textContent = meta.badge;
+
+      const pills = document.querySelectorAll(`.station-pill`);
+      pills.forEach(function(p) {
+        p.classList.toggle(`is-selected`, p.dataset.station === appState.selectedStation);
+      });
+
+      const svgGroups = document.querySelectorAll(`.station-group`);
+      svgGroups.forEach(function(g) {
+        const id = g.id.replace(`svg-station-`, ``);
+        g.classList.toggle(`is-selected`, id === appState.selectedStation);
+      });
+    }
+
+    function renderAll() {
+      const m = computeAuditMetrics();
+      renderAjeControls();
+      updateKpis(m);
+      updateDial(m);
+      updateIsometricRig(m);
+      updateLeadSchedule(m);
+      updateObjectivesTable();
+      updateStationInspector();
+      updateChart(m);
+    }
+
+    // =========================================================================
+    // 5. HOISTED EVENT HANDLERS & STATE PERSISTENCE
+    // =========================================================================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent in standalone preview
+      }
+    }
+
+    function toggleAje(id) {
+      appState.applied[id] = !appState.applied[id];
+      const item = AJE_ITEMS.find(function(x) { return x.id === id; });
+      if (item) {
+        appState.selectedStation = item.station;
+        const fb = document.getElementById(`control-feedback`);
+        if (fb) {
+          fb.textContent = appState.applied[id]
+            ? `${item.code} diaktifkan — Lead Schedule & NRV diperbarui.`
+            : `${item.code} dinonaktifkan — salah saji kembali berstatus belum disesuaikan.`;
+        }
+      }
+      renderAll();
+      persistState();
+    }
+
+    function applyPreset(mode) {
+      const val = mode === `audit`;
+      appState.applied.aje01 = val;
+      appState.applied.aje02a = val;
+      appState.applied.aje02b = val;
+      appState.applied.aje03 = val;
+      appState.applied.aje04 = val;
+      appState.applied.calk06 = val;
+
+      const fb = document.getElementById(`control-feedback`);
+      if (fb) {
+        fb.textContent = val
+          ? `Seluruh usulan AJE 01–04 dan pengungkapan CALK No. 6 dibukukan (Saldo Per Audit: Rp18.796.235.160).`
+          : `Dikembalikan ke saldo Per Buku awal sebelum penyesuaian KAP.`;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function onEbtSlider(val) {
+      const numVal = Number(val);
+      if (isNaN(numVal)) return;
+      appState.ebtBenchmark = numVal;
+      const inp = document.getElementById(`input-ebt`);
+      const disp = document.getElementById(`ebt-display`);
+      if (inp) inp.value = Math.round(numVal / 1000000);
+      if (disp) disp.textContent = formatRp(numVal);
+      renderAll();
+      persistState();
+    }
+
+    function onEbtNumber(val) {
+      const millions = Number(val);
+      if (isNaN(millions)) return;
+      const clampedM = Math.max(2000, Math.min(12000, millions));
+      const fullVal = clampedM * 1000000;
+      appState.ebtBenchmark = fullVal;
+      const slider = document.getElementById(`slider-ebt`);
+      const disp = document.getElementById(`ebt-display`);
+      if (slider) slider.value = fullVal;
+      if (disp) disp.textContent = formatRp(fullVal);
+      renderAll();
+      persistState();
+    }
+
+    function resetEbtBenchmark() {
+      appState.ebtBenchmark = DEFAULT_EBT;
+      const slider = document.getElementById(`slider-ebt`);
+      const inp = document.getElementById(`input-ebt`);
+      const disp = document.getElementById(`ebt-display`);
+      if (slider) slider.value = DEFAULT_EBT;
+      if (inp) inp.value = 7370;
+      if (disp) disp.textContent = formatRp(DEFAULT_EBT);
+      renderAll();
+      persistState();
+    }
+
+    function selectStation(stationKey) {
+      if (!STATION_META[stationKey]) return;
+      appState.selectedStation = stationKey;
+      updateStationInspector();
+      updateObjectivesTable();
+      persistState();
+    }
+
+    function cycleRigStation() {
+      const keys = [`gantry`, `cutoff`, `purge`, `ecl`, `nrv`, `fidusia`];
+      const idx = keys.indexOf(appState.selectedStation);
+      const nextKey = keys[(idx + 1) % keys.length];
+      selectStation(nextKey);
+    }
+
+    function setChartMode(mode) {
+      appState.chartMode = mode;
+      const b1 = document.getElementById(`tab-chart-bridge`);
+      const b2 = document.getElementById(`tab-chart-sum`);
+      if (b1) b1.classList.toggle(`btn-ghost-active`, mode === `bridge`);
+      if (b2) b2.classList.toggle(`btn-ghost-active`, mode === `sum`);
+      updateChart(computeAuditMetrics());
+      persistState();
+    }
+
+    function setObjectiveFilter(filter) {
+      appState.objectiveFilter = filter;
+      const btns = document.querySelectorAll(`[data-filter]`);
+      btns.forEach(function(btn) {
+        btn.classList.toggle(`btn-ghost-active`, btn.dataset.filter === filter);
+      });
+      updateObjectivesTable();
+      persistState();
+    }
+
+    function onObjectiveSearch(query) {
+      appState.objectiveQuery = query;
+      updateObjectivesTable();
+    }
+
+    function exportKkpCsv() {
+      const m = computeAuditMetrics();
+      const lines = [
+        `KERTAS KERJA PEMERIKSAAN (B-1) - PT HILLSBURG NUSANTARA EKSEKUTIF (2023)`,
+        `Akun,Per Buku (Rp),Mutasi AJE Bersih (Rp),Saldo Terkini (Rp)`,
+        `11200 Piutang Usaha Bruto,${BASE_BOOK_GROSS_AR},${m.grossDebitAje - m.grossCreditAje},${m.currentGrossAr}`,
+        `11210 Penyisihan Kerugian Piutang,${-BASE_BOOK_ALLOWANCE},${m.allowDebitAje - m.allowCreditAje},${-m.currentAllowance}`,
+        `Piutang Usaha Bersih (NRV),${BASE_BOOK_GROSS_AR - BASE_BOOK_ALLOWANCE},${m.nrvDeltaFromBook},${m.currentNrv}`,
+        ``,
+        `Evaluasi Opini SA 700/705,${m.opinionTitle},${m.opinionReason}`
+      ];
+      const csvString = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvString,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `KKP_B1_Piutang_PT_HNE_2023.csv`
+        });
+      } else {
+        const blob = new Blob([csvString], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `KKP_B1_Piutang_PT_HNE_2023.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      const fb = document.getElementById(`control-feedback`);
+      if (fb) fb.textContent = `Berkas KKP_B1_Piutang_PT_HNE_2023.csv diekspor.`;
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    async function initDashboard() {
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.applied) {
+              appState.applied = Object.assign({}, appState.applied, saved.applied);
+            }
+            if (typeof saved.ebtBenchmark === `number`) {
+              appState.ebtBenchmark = saved.ebtBenchmark;
+            }
+            if (saved.selectedStation && STATION_META[saved.selectedStation]) {
+              appState.selectedStation = saved.selectedStation;
+            }
+            if (saved.objectiveFilter) {
+              appState.objectiveFilter = saved.objectiveFilter;
+            }
+            if (saved.chartMode) {
+              appState.chartMode = saved.chartMode;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      // Sync UI inputs with restored state
+      const slider = document.getElementById(`slider-ebt`);
+      const inp = document.getElementById(`input-ebt`);
+      const disp = document.getElementById(`ebt-display`);
+      if (slider) slider.value = appState.ebtBenchmark;
+      if (inp) inp.value = Math.round(appState.ebtBenchmark / 1000000);
+      if (disp) disp.textContent = formatRp(appState.ebtBenchmark);
+
+      const b1 = document.getElementById(`tab-chart-bridge`);
+      const b2 = document.getElementById(`tab-chart-sum`);
+      if (b1) b1.classList.toggle(`btn-ghost-active`, appState.chartMode === `bridge`);
+      if (b2) b2.classList.toggle(`btn-ghost-active`, appState.chartMode === `sum`);
+
+      const filterBtns = document.querySelectorAll(`[data-filter]`);
+      filterBtns.forEach(function(btn) {
+        btn.classList.toggle(`btn-ghost-active`, btn.dataset.filter === appState.objectiveFilter);
+      });
+
+      // Enable keyboard activation on SVG station groups
+      const svgGroups = document.querySelectorAll(`.station-group`);
+      svgGroups.forEach(function(g) {
+        g.addEventListener(`keydown`, function(ev) {
+          if (ev.key === `Enter` || ev.key === ` `) {
+            ev.preventDefault();
+            const key = g.id.replace(`svg-station-`, ``);
+            selectStation(key);
+          }
+        });
+      });
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initDashboard);
+  </script>
+</body>
+</html>
